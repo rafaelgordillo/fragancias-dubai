@@ -1,0 +1,733 @@
+*::before,
+::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+/*****************ESTAMOS MODIFICANDO TODO**********************/
+/*********************APLICAMOS MOBILE FIRST**********************/
+
+/*.open-sans {
+  font-family: "Open Sans", sans-serif;     
+  font-optical-sizing: auto;
+  font-weight:;                                //codigo de open sans//
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+}*/
+
+/* =========================
+   BODY GRID LAYOUT
+========================= */
+
+body {
+
+    min-height: 100vh;
+
+    display: grid;
+
+    grid-template-rows:
+        auto 1fr auto;
+
+    /* background: var(--bg-color);
+
+    color: var(--text-color);
+
+    font-family:
+        ;*/
+}
+
+
+/**********************HEADER DE TODOS LOS ARCHIVOS*********************************/
+
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: white;
+    border-bottom: 1px solid rgba(179, 142, 93, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    gap: 1.5rem;
+    padding:
+        clamp(0.8rem, 2vw, 1rem)
+        clamp(1rem, 3vw, 2rem);
+        
+}
+
+.logo img {
+    /*logo de fragancias dubai*/
+    width:
+     clamp(8rem, 15vw, 12rem);
+    /* clamp(5rem, 30vw, 10rem);*/
+        height: auto;
+    object-fit: contain;
+}
+
+
+/*navbar*/
+nav {
+    width: 100%;
+
+}
+
+.nav-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    list-style: none;
+    gap: 1rem;
+}
+
+.nav-bar a {
+    /**** fijate si aplicamos el li o no****/
+    color: black;
+     font-size: clamp(0.85rem, 1.2vw, 1rem);
+    font-weight: 500;
+    letter-spacing: 0.08rem;
+    transition: color 0.3s;
+    position: relative;
+    font-family: "open sans";
+}
+
+.nav-bar a::after {
+
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0%;
+    height: 2px;
+    /* background: var(--accent-color);
+    transition:
+     width var(--transition);*/
+}
+
+.nav-bar a:hover {
+    color: #d4a45c;
+}
+
+.nav-bar a:hover::after {
+
+    width: 100%;
+}
+
+
+.user-menu {
+    /*contenedor de menu usuario, favoritos, carrito*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.user-menu a img {
+    /*iconos de usuario, favoritos, carrito*/
+    transition: filter 0.3s;
+    width:
+     clamp(1.5rem, 2vw, 2rem);
+    height: auto;
+    
+}
+
+.user-menu img:hover {
+    /*filtro para que cambien a color dorado al pasar el cursor*/
+    filter: invert(72%) sepia(58%) saturate(442%) hue-rotate(1deg) brightness(91%) contrast(89%);
+}
+
+/********************FIN HEADER************************/
+
+
+
+
+/********************MAIN INDEX***********************/
+
+
+.title-news {
+    /*titulo de NOVEDADES*/
+    text-align: center;
+    font-size: 
+    clamp(0.8rem, 3vw, 2rem);
+    letter-spacing: 1.5px;
+    color: black;
+    font-family: "open sans";
+    /*margin-top: 20px;*/
+    margin-bottom: 1rem;
+}
+
+
+
+
+/******************FIN MAIN INDEX*****************************/
+
+
+/*******************MAIN PERFUMES*****************************/
+.main-margin{
+    /*margin top solo para la page perfumes*/
+    margin-top: 2rem;
+}
+.main-perfumes {
+
+    width: min(1400px, 100%);
+    /*para que no siga creciendo el tamaño en pantallas mas grandes*/
+    margin-inline: auto;
+
+   
+}
+
+/* =========================
+   GRID DE PRODUCTOS
+========================= */
+
+.card-container {
+
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(10rem, 1fr));
+    gap:
+        clamp(0.5rem, 1vw, 1rem);
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card {
+
+    /*estilos de la card*/
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+
+    transition: box-shadow 0.3s ease;
+    /*-in-out, transform 0.3 ease;*/
+    /*transicion suave para que no sea de golpe*/
+    padding-top: 1rem;
+    border: 1px solid #d2d2d2;
+    container-type: inline-size;
+
+}
+
+.card:hover {
+    /*sombreado de la card seleccionada*/
+    box-shadow: 5px 5px 0px 0px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================
+   IMAGE
+========================= */
+
+.card-image {
+    width: 60%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    padding:
+        clamp(1rem, 2vw, 1rem);
+    align-self: center;
+}
+
+.card-content {
+    /*descripcion del contenido de la card*/
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    flex: 1;
+    padding:
+        clamp(1rem, 2vw, 1.5rem);
+    padding-bottom: 0.6rem;
+}
+
+
+.card-brand {
+    /*nombre de la marca*/
+    font-family: "open sans";
+    color: #888;
+    letter-spacing: 0.12rem;
+    font-size:
+        clamp(1rem, 1.3vw, 1rem);
+    margin: 0;
+
+}
+
+
+.card-name {
+    /*nombre del producto*/
+    line-height: 1.5;
+    font-size:
+        clamp(1rem, 1.3vw, 1rem);
+    flex-grow: 1;
+    color: #333;
+    font-family: "open sans";
+    margin: 0;
+
+}
+
+
+.card-price {
+    /*precio del producto*/
+    font-size:
+        clamp(1.3rem, 2vw, 1.2rem);
+    font-family: "open sans";
+    color: black;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.buy-button {
+
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /*boton de compra*/
+    background-color: black;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: "open sans";
+    text-decoration: none;
+    padding: 0.5rem;
+    border-radius: 7px;
+
+}
+
+.buy-button:hover {
+
+    background: #e3bf7a;
+
+    transform: translateY(-2px);
+}
+
+
+/******************FIN MAIN PERFUMES**************************/
+
+
+/************************MAIN MARCAS**************************/
+
+.title-marcas {
+    font-family: "open sans";
+    font-size: clamp(1.6rem, 2.8vw, 3rem);
+    text-align: center;
+    margin: 1rem;
+}
+
+.container-logo {
+    /* CAMBIO CLAVE: Uso flex en lugar de grid */
+    display: flex;
+    /* Permite que los logos pasen a la fila de abajo cuando no quepan */
+    flex-wrap: wrap;
+    /* ESTO CENTRA LOS LOGOS EN CADA FILA DE FORMA INDEPENDIENTE */
+    justify-content: center;
+    gap: 2rem;
+    width: 100%;
+    padding: 0 0.7rem;
+    /* Evita que los logos toquen los bordes de la pantalla */
+}
+
+.logo-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Controla el tamaño de la celda de forma flexible */
+    flex: 0 1 clamp(8rem, 12vw, 11rem);
+}
+
+.logo-brand img {
+    /* Ocupa el 100% de su contenedor .logo-brand */
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+
+/********************FIN MAIN MARCAS***************************/
+
+
+
+/*****************MAIN NOSOTROS******************************/
+
+
+body {
+    background-color: rgb(248, 240, 227);
+}
+
+.container-nosotros {
+    max-width: 60rem;
+    margin: 5rem auto;
+    padding: 0 2.5rem;
+    text-align: center;
+}
+
+/*Titulo "nuestra historia*/
+.container-nosotros h1 {
+    font-family: "open sans";
+    font-size:
+        clamp(1.8rem, 2.8vw, 3rem);
+    margin-bottom: 0.8rem;
+    color: black;
+}
+
+/*Titulo "el arte del aroma eterno" --- "¿que nos hace diferentes?"*/
+h2 {
+    font-family: "open sans";
+    font-weight: 400;
+    margin: 2.5rem 0 1rem;
+    font-size:
+        clamp(1.5rem, 2vw, 2.5rem);
+}
+
+.container-nosotros p {
+    margin-bottom: 1.5rem;
+    font-family: "open sans";
+    font-size:
+        clamp(1rem, 1.2vw, 1.5rem);
+    color: #555;
+    text-align: justify;
+    /* Para un look más profesional de lectura */
+}
+
+strong {
+    color: black;
+    font-weight: 700;
+}
+
+/* Lista de los 3 pilares fundamentales  */
+.container-nosotros ul {
+    list-style: none;
+    text-align: left;
+    margin: 2.5rem 0;
+}
+
+.container-nosotros li {
+    margin-bottom: 1rem;
+    padding-left: 1rem ;
+    border-left: 3px solid;
+    font-size:
+        clamp(1rem, 1.2vw, 1.5rem);
+    font-family: "open sans";
+}
+
+/*********************FIN MAIN NOSOTROS*************************/
+
+/**********************MAIN CONTACTO**************************/
+
+form {
+    /*Contenedor del formulario*/
+   
+    width: 
+    clamp(18rem, 60vw, 40rem);
+    
+    margin: 2.5rem auto ;
+   /* padding:
+    clamp(1.25rem, 4vw, 2.5rem);
+   padding-top: 10px;*/
+   padding:
+clamp(0.8rem, 2vw, 1rem)
+clamp(1.25rem, 4vw, 2.5rem)
+clamp(1.25rem, 4vw, 2.5rem);
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+    font-family: "open sans";
+}
+
+fieldset {
+    /*contenido del formulario (imputs)*/
+    border: none;
+    padding: 0;
+}
+
+.title-contacto {
+    /*titulo "contactanos"*/
+    font-family: "open sans";
+    font-size: 
+    clamp(1.6rem, 2.9vw, 3rem);
+    text-align: center;
+    color: #1a1a1a;
+    margin-bottom: 1rem;
+    margin-top: 0;
+    letter-spacing: 1px;
+}
+
+.box-field {
+    /*contenedor de label e imput*/
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.box-field label {
+   /* font-size: 0.85rem;*/
+   font-size:
+        clamp(0.75rem, 1.5vw, 0.9rem);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    /* color: #888;*/
+    margin-bottom: 0.5rem;
+    transition: color 0.3s;
+}
+
+.box-field input[type="text"],
+.box-field textarea {
+    /*imputs para ingreso de datos*/
+    padding:
+    clamp(0.6rem, 1vw, 0.8rem)
+    clamp(0.75rem, 2vw, 1.1rem);
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    font-size:
+    clamp(0.9rem, 1vw, 1rem);
+    background-color: #fafafa;
+   /* transition: all 0.3s ease;*/
+   transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+    outline: none;
+}
+
+.box-field input:focus,
+.box-field textarea:focus {
+    border-color: #c5a059;
+    /* Tono dorado árabe */
+   /* background-color: #fff;*/
+   /* box-shadow: 0 4px 10px rgba(197, 160, 89, 0.1);*/
+     box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15);
+}
+
+.box-field textarea {
+    min-height: 7.5rem;
+    max-height: 15rem;
+    resize: vertical;
+}
+
+.botom-submit {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.botom-submit input[type="submit"] {
+    width:
+    clamp(10rem, 50%, 17rem);
+   /* max-width: 17rem;*/
+    background-color: #1a1a1a;
+    color: white;
+    padding:
+    clamp(0.6rem, 3vw, 1rem) 
+    clamp(0.5rem,  3vw, 1rem);
+    /*15px 40px;*/
+    border: 1px solid #c5a059;
+    border-radius: 50px;
+    font-size:
+    clamp(0.85rem, 1.5vw, 1rem);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.botom-submit input[type="submit"]:hover {
+    background-color: #c5a059;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(197, 160, 89, 0.3);
+}
+
+/* Efecto para los labels al enfocar el input */
+.box-field:focus-within label {
+    color: #c5a059;
+}
+
+
+/*****************FOOTER DE TODOS LOS ARCHIVOS******************/
+
+footer {
+    background-color: white;
+    padding: 
+    clamp(1.5rem, 2vw, 2.5rem)
+    clamp(0.75rem, 1vw, 1.25rem);
+    margin-top:
+    clamp(1.5rem, 2vw, 5rem);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.name-adress h3 {
+    font-family: "open sans";
+    color: var(--negro);
+    margin-bottom: 0.8rem;
+    font-size: 
+    clamp(0.8rem, 2vw, 1.2rem);
+}
+
+.name-adress p {
+    color: var(--negro);
+    font-size:
+    clamp(0.8rem, 2vw, 1rem);
+    margin: 0;
+    text-align: left;
+}
+
+.container-redes ul {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+}
+
+.container-redes img {
+    width: 
+    clamp(1.2rem, 2vw, 2rem);
+    transition: transform 0.3s;
+}
+
+.container-redes img:hover {
+    transform: scale(1.2);
+}
+
+/*****************FIN FOOTER DE TODOS LOS ARCHIVOS*****************/
+
+/* =========================
+   media queries
+========================= */
+
+@media (min-width: 320px) {
+ .container-redes ul {
+    display: flex;
+    padding-left: 0;     
+} 
+
+ .card-container {
+      grid-template-columns:
+           /* repeat(auto-fit,
+                minmax(11rem, 1fr));*/
+                repeat(2, 1fr)
+    }
+    
+}
+/* =========================
+   TABLET
+========================= */
+
+@media (min-width: 576px) {
+
+    .nav-bar {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .card-container {
+        grid-template-columns:
+           /* repeat(auto-fit,
+                minmax(11rem, 1fr));*/
+                repeat(3, 1fr)
+    }
+}
+
+/* =========================
+   NOTEBOOK
+========================= */
+
+@media (min-width: 768px) {
+
+    header {
+
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding:
+            clamp(1rem, 2vw, 1.5rem) clamp(1rem, 4vw, 4rem);
+    }
+
+    nav {
+        flex: 1;
+    }
+
+    .nav-bar {
+        justify-content: center;
+    }
+
+    .user-menu {
+        justify-content: flex-end;
+    }
+
+    .user-menu img {
+        width: 1.5rem;
+    }
+
+    .card-container {
+        grid-template-columns:
+           /* repeat(auto-fit,
+                minmax(11rem, 1fr));*/
+                repeat(4, 1fr);
+    }
+    footer {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+        padding:
+            clamp(1rem, 2vw, 1.5rem) 
+            clamp(1rem, 4vw, 4rem);
+    }
+}
+
+/*=========================
+   NOTEBOOK
+  =========================*/
+  
+  @media (min-width: 992px) {
+    .card-container {
+        grid-template-columns:
+           /* repeat(auto-fit,
+                minmax(11rem, 1fr));*/
+                repeat(4, 1fr);
+    }
+  }
+
+   @media (min-width: 1200px) {
+    .card-container {
+        grid-template-columns:
+           /* repeat(auto-fit,
+                minmax(11rem, 1fr));*/
+                repeat(5, 1fr);
+    }
+  }
+
+
+
+  /*========================
+     DESKTOP
+    ========================*/
+     @media (min-width: 1400px) {
+    .card-container {
+        grid-template-columns:
+           /* repeat(auto-fit,
+                minmax(11rem, 1fr));*/
+                repeat(5, 1fr);
+    }
+  }
